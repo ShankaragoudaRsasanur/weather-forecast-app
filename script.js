@@ -8,6 +8,7 @@ const cityName = document.getElementById("cityName");
 const updatedTime = document.getElementById("updatedTime");
 const temperature = document.getElementById("temperature");
 const weatherDescription = document.getElementById("weatherDescription");
+const weatherAdvice = document.getElementById("weatherAdvice");
 const weatherIcon = document.getElementById("weatherIcon");
 const humidity = document.getElementById("humidity");
 const wind = document.getElementById("wind");
@@ -34,7 +35,71 @@ async function getWeather(city) {
 
         weatherDescription.textContent =
             data.weather[0].description;
-            const iconCode = data.weather[0].icon;
+            const weatherCondition =
+    data.weather[0].main;
+    const currentTemperature =data.main.temp;
+    const iconCode = data.weather[0].icon;
+             let advice = [];
+
+// Weather advice
+if (weatherCondition === "Rain" || weatherCondition === "Drizzle") {
+
+    advice.push("🌧️ Rain is expected. Carry an umbrella.");
+
+}
+else if (weatherCondition === "Thunderstorm") {
+
+    advice.push("⛈️ Thunderstorms expected. Stay indoors.");
+
+}
+else if (weatherCondition === "Clear") {
+
+    advice.push("☀️ Clear weather. A good day for outdoor activities.");
+
+}
+else if (weatherCondition === "Clouds") {
+
+    advice.push("☁️ Cloudy weather today. Enjoy your day.");
+
+}
+
+// Temperature advice
+if (currentTemperature > 35) {
+
+    advice.push("🥵 High temperature. Drink plenty of water.");
+
+}
+else if (currentTemperature < 15) {
+
+    advice.push("🧥 Cold weather. Wear warm clothes.");
+
+}
+else {
+
+    advice.push("🌡️ Comfortable temperature for daily activities.");
+
+}
+
+// Humidity advice
+if (data.main.humidity > 70) {
+
+    advice.push("💧 High humidity. Stay hydrated.");
+
+}
+else {
+
+    advice.push("💧 Humidity level is comfortable.");
+
+}
+
+// Show all advice
+weatherAdvice.innerHTML = advice
+    .map(function (message) {
+
+        return `<p class="mb-2">${message}</p>`;
+
+    })
+    .join("");
 
         weatherIcon.src = `https://openweathermap.org/img/wn/${iconCode}@4x.png`;                
         humidity.textContent = data.main.humidity + "%";
